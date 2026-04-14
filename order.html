@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上點餐 · 烏吉茶飲 Wooji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #f5f0e8;
+      --cream2: #ede6d9;
+      --dark: #2a1a06;
+      --dark2: #3d2b0e;
+      --dark3: #1a1008;
+      --copper: #b87333;
+      --copper2: #f79438;
+      --tan: #5a4020;
+      --tan2: #c8b090;
+      --tan3: #d4b896;
+      --muted: #7a6040;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(245, 240, 232, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 0.5px solid rgba(80, 60, 20, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--dark2);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--tan);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--copper);
+    }
+
+    .nav-cta {
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 9px 22px;
+      background: var(--dark2);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font-family: 'Noto Serif TC', serif;
+      transition: background .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--copper);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 160px 48px 80px;
+      background: radial-gradient(ellipse at 60% 40%, #e8d5b0 0%, var(--cream) 70%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header-bg {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 220px;
+      font-weight: 300;
+      color: rgba(80, 50, 10, 0.05);
+      letter-spacing: -10px;
+      user-select: none;
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .page-header .section-tag {
+      animation: fadeUp .8s ease both;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 8vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 14px;
+      animation: fadeUp .8s .15s ease both;
+    }
+
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--copper);
+    }
+
+    .page-header p {
+      font-size: 15px;
+      line-height: 2;
+      color: var(--tan);
+      font-weight: 300;
+      max-width: 460px;
+      margin: 0 auto;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--copper);
+      padding: 14px 0;
+    }
+
+    .marquee {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .marquee-dot {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ── SECTION COMMON ── */
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--copper);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    /* ── CATEGORY TABS ── */
+    .order-section {
+      padding: 80px 48px;
+      background: var(--cream);
+    }
+
+    .order-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .order-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--tan3);
+      margin-bottom: 52px;
+    }
+
+    .tab-btn {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 14px 28px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: var(--dark2);
+      border-bottom-color: var(--dark2);
+    }
+
+    .tab-btn.active {
+      color: var(--copper);
+      border-bottom-color: var(--copper);
+    }
+
+    /* ── MENU GRID ── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .menu-card {
+      background: #fff8f0;
+      border: 1px solid rgba(212, 184, 150, 0.3);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(61, 43, 14, 0.12);
+    }
+
+    .menu-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: var(--cream2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-img-placeholder {
+      width: 80px;
+      height: 80px;
+      opacity: 0.22;
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      background: var(--copper);
+      color: var(--cream);
+    }
+
+    .menu-body {
+      padding: 20px 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--copper);
+      margin-bottom: 4px;
+    }
+
+    .menu-name {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .menu-description {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--dark2);
+    }
+
+    .menu-price span {
+      font-size: 12px;
+      font-family: 'Noto Serif TC', serif;
+      margin-right: 2px;
+    }
+
+    .add-btn {
+      width: 34px;
+      height: 34px;
+      background: var(--dark2);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      transition: background .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-btn:hover {
+      background: var(--copper);
+    }
+
+    /* ── SIZE & SUGAR / ICE SECTION ── */
+    .customize-section {
+      padding: 80px 48px;
+      background: var(--dark);
+    }
+
+    .customize-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .customize-section .section-tag {
+      color: var(--copper);
+    }
+
+    .customize-section .section-title {
+      color: var(--cream);
+    }
+
+    .customize-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 52px;
+    }
+
+    .customize-block {
+      border-top: 1px solid rgba(212, 184, 150, 0.25);
+      padding-top: 28px;
+    }
+
+    .customize-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--copper);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-pill {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 8px 18px;
+      border: 1px solid rgba(212, 184, 150, 0.3);
+      color: var(--tan2);
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+      background: transparent;
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    .option-pill:hover,
+    .option-pill.active {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+
+    .option-pill.active {
+      background: rgba(184, 115, 51, 0.1);
+    }
+
+    /* ── CART / ORDER SUMMARY ── */
+    .cart-section {
+      padding: 80px 48px;
+      background: var(--cream2);
+    }
+
+    .cart-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .cart-count {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--copper);
+      margin-left: 12px;
+      line-height: 1;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 0.5px solid var(--tan3);
+    }
+
+    .cart-item-thumb {
+      width: 64px;
+      height: 64px;
+      background: var(--cream);
+      border: 1px solid var(--tan3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-thumb svg {
+      opacity: 0.2;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 15px;
+      color: var(--dark);
+      margin-bottom: 4px;
+      letter-spacing: .5px;
+    }
+
+    .cart-item-opts {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--dark2);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--tan3);
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--tan);
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+
+    .cart-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--dark2);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .cart-totals {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--tan3);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .total-row {
+      display: flex;
+      gap: 48px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .total-row.grand {
+      font-size: 15px;
+      color: var(--dark);
+      padding-top: 10px;
+      border-top: 0.5px solid var(--tan3);
+    }
+
+    .total-row .val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--dark2);
+    }
+
+    .total-row.grand .val {
+      font-size: 32px;
+      color: var(--dark);
+    }
+
+    .checkout-bar {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      padding: 14px 40px;
+      background: var(--dark2);
+      color: var(--cream);
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Noto Serif TC', serif;
+      transition: background .2s, transform .1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--copper);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      padding: 14px 40px;
+      background: transparent;
+      color: var(--dark2);
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      border: 1px solid var(--dark2);
+      cursor: pointer;
+      font-family: 'Noto Serif TC', serif;
+      transition: background .2s, color .2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--dark2);
+      color: var(--cream);
+    }
+
+    /* ── STORE PICKUP ── */
+    .pickup-section {
+      padding: 80px 48px;
+      background: var(--dark2);
+    }
+
+    .pickup-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .pickup-section .section-tag {
+      color: var(--copper);
+    }
+
+    .pickup-section .section-title {
+      color: var(--cream);
+    }
+
+    .pickup-section p.sub {
+      font-size: 13px;
+      color: var(--tan2);
+      line-height: 2;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .store-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .store-item {
+      padding: 20px 0;
+      border-bottom: 0.5px solid rgba(212, 184, 150, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: padding-left .2s;
+    }
+
+    .store-item:hover {
+      padding-left: 8px;
+    }
+
+    .store-name {
+      font-size: 15px;
+      color: var(--cream);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .store-addr {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .5px;
+    }
+
+    .store-tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      border: 1px solid rgba(184, 115, 51, 0.4);
+      color: var(--copper);
+    }
+
+    .map-placeholder {
+      background: rgba(0, 0, 0, 0.25);
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-placeholder svg {
+      opacity: 0.3;
+    }
+
+    .map-placeholder p {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--tan2);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark3);
+      color: var(--tan2);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 0.5px solid var(--dark2);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--copper);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links h4 {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--copper);
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--copper);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 11px;
+      color: #4a3020;
+      letter-spacing: 1px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 36px;
+      right: 36px;
+      z-index: 999;
+      background: var(--dark2);
+      color: var(--cream);
+      padding: 14px 28px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CART BADGE ── */
+    .cart-wrap {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-bubble {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--copper);
+      color: #fff;
+      font-size: 9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0;
+      font-family: sans-serif;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .page-header {
+        padding: 120px 24px 60px;
+      }
+
+      .order-section,
+      .cart-section,
+      .pickup-section,
+      .customize-section {
+        padding: 60px 24px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .customize-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pickup-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      footer {
+        padding: 48px 24px 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .page-header-bg {
+        font-size: 100px;
+      }
+    }
+
+    @media(max-width:540px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--***************************** NAV *****************************************-->
+  <nav>
+    <a class="nav-logo" href="#">烏吉 WOOJI</a>
+    <ul class="nav-links">
+      <li><a href="#">品牌故事</a></li>
+      <li><a href="#">飲品菜單</a></li>
+      <li><a href="#">台灣據點</a></li>
+      <li><a href="#">最新消息</a></li>
+
+    </ul>
+    <ul class="text-end py-2">
+      <a href="https://www.facebook.com/people/%E7%83%8F%E5%90%89%E8%8C%B6%E9%A3%B2%E5%B0%8F%E6%9D%B1%E5%85%89%E6%98%8E%E7%B8%BD%E5%BA%97/61557050424722/"
+        class="text-decoration-none">
+        <i class="fa-brands fa-square-facebook fa-beat fa-2x" style="color: rgb(14, 94, 236);"></i>
+      </a>
+      <a href="#" class="text-decoration-none">
+        <i class="fa-brands fa-line fa-2x fa-beat" style="color:rgb(63, 155, 55)"></i>
+      </a>
+      <a href="https://www.instagram.com/wooji_tea/" class="text-decoration-none">
+        <i class="fa-brands fa-square-instagram fa-2x fa-beat" style="color: rgb(231, 38, 12);"></i>
+      </a>
+    </ul>
+
+    <div class="cart-wrap" onclick="scrollToCart()">
+      <i class="fa-solid fa-cart-arrow-down" style="font-size: 28px;"></i>
+      <div class="cart-bubble" id="cartBubble">0</div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+   
+  <div class="page-header">    
+    <span class="section-tag">ONLINE ORDER · 線上點餐</span>
+    <h1>挑選你的<br><em>理想飲品</em></h1>
+    <p>嚴選台灣在地食材，依照你的口感偏好自由調配。每一杯，都是烏吉職人的心意。</p>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="marquee-item">嚴選原物料</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">台灣職人製作</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">自由調整甜度冰量</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">Dream Big, Live Fresh</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">嚴選原物料</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">台灣職人製作</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">自由調整甜度冰量</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+      <span class="marquee-item">Dream Big, Live Fresh</span><span class="marquee-dot">&nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+
+  <!-- CUSTOMIZE SECTION -->
+  <section class="customize-section">
+    <div class="customize-inner">
+      <span class="section-tag">CUSTOMIZE · 客製化選項</span>
+      <h2 class="section-title">依你所好，<em style="font-style:italic;color:var(--copper)">自由調配</em></h2>
+      <div class="customize-grid">
+        <div class="customize-block">
+          <span class="customize-label">SIZE · 容量</span>
+          <div class="option-row" id="sizeOptions">
+            <button class="option-pill active" data-group="size">M · 中杯</button>
+            <button class="option-pill" data-group="size">L · 大杯</button>
+          </div>
+        </div>
+        <div class="customize-block">
+          <span class="customize-label">SWEETNESS · 甜度</span>
+          <div class="option-row" id="sweetOptions">
+            <button class="option-pill" data-group="sweet">無糖</button>
+            <button class="option-pill" data-group="sweet">三分糖</button>
+            <button class="option-pill active" data-group="sweet">五分糖</button>
+            <button class="option-pill" data-group="sweet">七分糖</button>
+            <button class="option-pill" data-group="sweet">全糖</button>
+          </div>
+        </div>
+        <div class="customize-block">
+          <span class="customize-label">ICE · 冰量</span>
+          <div class="option-row" id="iceOptions">
+            <button class="option-pill" data-group="ice">去冰</button>
+            <button class="option-pill" data-group="ice">少冰</button>
+            <button class="option-pill active" data-group="ice">正常冰</button>
+            <button class="option-pill" data-group="ice">多冰</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  
+  <!-- MENU SECTION -->
+  <section class="order-section" id="menuSection">
+    <div class="order-inner">
+      <div class="order-header">
+        <span class="section-tag" style="text-align:center;">DRINKS MENU · 飲品菜單</span>
+        <h2 class="section-title" style="text-align:center;">本季精選</h2>
+      </div>
+
+      <!-- CATEGORY TABS -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all">全部 All</button>
+        <button class="tab-btn" data-cat="tea">招牌茶飲</button>
+        <button class="tab-btn" data-cat="milk">奶茶系列</button>
+        <button class="tab-btn" data-cat="fresh">鮮果特調</button>
+        <button class="tab-btn" data-cat="seasonal">季節限定</button>
+      </div>
+
+      <!-- MENU GRID -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CART SECTION -->
+  <section class="cart-section" id="cartSection">
+    <div class="cart-inner">
+      <div class="cart-header">
+        <div>
+          <span class="section-tag">YOUR ORDER · 您的訂單</span>
+          <h2 class="section-title" style="margin-bottom:0;">購物車<span class="cart-count" id="cartCountDisplay">0</span>
+          </h2>
+        </div>
+        <button class="btn-outline" onclick="clearCart()" style="font-size:11px;padding:10px 20px;">清空訂單</button>
+      </div>
+
+      <div class="cart-list" id="cartList">
+        <!-- cart items injected by JS -->
+        <div id="emptyCart"
+          style="text-align:center;padding:60px 0;color:var(--muted);font-size:13px;letter-spacing:2px;">
+          尚未加入任何飲品<br><span style="font-family:'Cormorant Garamond',serif;font-size:36px;opacity:.3">∅</span>
+        </div>
+      </div>
+
+      <div class="cart-totals" id="cartTotals" style="display:none;">
+        <div class="total-row">
+          <span>小計 Subtotal</span>
+          <span class="val" id="subtotalVal">$0</span>
+        </div>
+        <div class="total-row">
+          <span>外送費 Delivery</span>
+          <span class="val">$30</span>
+        </div>
+        <div class="total-row grand">
+          <span>合計 Total</span>
+          <span class="val" id="totalVal">$0</span>
+        </div>
+      </div>
+
+      <div class="checkout-bar">
+        <button class="btn-outline"
+          onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})">繼續選購</button>
+        <button class="btn-primary" onclick="checkout()">前往結帳 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE PICKUP -->
+  <section class="pickup-section">
+    <div class="pickup-inner">
+      <div>
+        <span class="section-tag">PICK UP · 自取門市</span>
+        <h2 class="section-title">選擇你的<br>取餐門市</h2>
+        <p class="sub">烏吉目前於台灣設有多處門市，歡迎選擇離您最近的據點自取，享受最新鮮的現製飲品。</p>
+        <div class="store-list">
+          <div class="store-item">
+            <div>
+              <div class="store-name">小東光明總店</div>
+              <div class="store-addr">台中市東區光明路 168 號</div>
+            </div>
+            <div class="store-tag">旗艦店</div>
+          </div>
+          <div class="store-item">
+            <div>
+              <div class="store-name">北屯旗艦店</div>
+              <div class="store-addr">台中市北屯區文心路四段 236 號</div>
+            </div>
+            <div class="store-tag">外送可</div>
+          </div>
+          <div class="store-item">
+            <div>
+              <div class="store-name">西屯門市</div>
+              <div class="store-addr">台中市西屯區河南路二段 88 號</div>
+            </div>
+            <div class="store-tag">外送可</div>
+          </div>
+          <div class="store-item">
+            <div>
+              <div class="store-name">南屯門市</div>
+              <div class="store-addr">台中市南屯區大墩十街 52 號</div>
+            </div>
+            <div class="store-tag">外送可</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#c8b090" stroke-width="1.2">
+          <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <p>台中市各門市據點地圖</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">烏吉茶飲</div>
+        <div class="footer-tagline">DREAM BIG · LIVE FRESH</div>
+      </div>
+      <div class="footer-links">
+        <h4>NAVIGATE</h4>
+        <a href="#">品牌故事 Brand Story</a>
+        <a href="#">飲品菜單 Drinks Menu</a>
+        <a href="#">台灣據點 Wooji in Taiwan</a>
+        <a href="#">會員制度 Membership</a>
+        <a href="#">最新消息 News</a>
+      </div>
+      <div class="footer-links">
+        <h4>CONTACT</h4>
+        <a href="#">聯絡我們 Contact Us</a>
+        <a href="#">加盟洽詢 Franchise</a>
+        <a href="#">線上點餐 Order Online</a>
+        <a href="#">隱私政策 Privacy Policy</a>
+        <a href="#">服務條款 Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 烏吉茶飲 Wooji · 此網站為烏吉茶飲全球總部唯一官網，仿冒抄襲必究其法律責任</span>
+      <span>Web Design inspired by Wooji Group</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery-4.0.0.min.js"></script>
+  <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js">	</script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script>
+    /* ─── DATA ─── */
+    const MENU = [
+      { id: 1, cat: 'tea', nameEn: 'BLACK TEA', name: '烏吉招牌紅茶', description: '嚴選阿薩姆茶葉，色澤紅亮、香氣濃郁，是最純粹的古早味。', price: 55, badge: '招牌' },
+      { id: 2, cat: 'tea', nameEn: 'JASMINE GREEN', name: '茉莉綠茶', description: '台灣高山茉莉花與翠玉綠茶交融，清雅花香瀰漫每一口。', price: 55, badge: null },
+      { id: 3, cat: 'milk', nameEn: 'MILK TEA', name: '珍珠奶茶', description: '職人熬煮粉圓Q彈有勁，搭配濃醇奶茶，口口滿足。', price: 75, badge: '熱銷' },
+      { id: 4, cat: 'milk', nameEn: 'TARO MILK', name: '芋頭鮮奶茶', description: '大甲芋頭鮮打，香氣綿密，牛奶溫柔包裹每一抹甜。', price: 80, badge: null },
+      { id: 5, cat: 'fresh', nameEn: 'LEMON JELLY', name: '鮮檸檬凍茶', description: '台南頂級鮮檸，搭配手工愛玉，清爽解渴一飲難忘。', price: 75, badge: '新品' },
+      { id: 6, cat: 'fresh', nameEn: 'PASSION FRUIT', name: '百香果綠茶', description: '南洋百香果酸甜奔放，與翠綠茶湯完美融合，夏日首選。', price: 75, badge: null },
+      { id: 7, cat: 'seasonal', nameEn: 'OOLONG LATTE', name: '炭焙烏龍拿鐵', description: '限量冬季炭焙烏龍搭配義式濃縮，茶韻與咖啡相遇的極致體驗。', price: 90, badge: '限定' },
+      { id: 8, cat: 'milk', nameEn: 'BROWN SUGAR', name: '黑糖鮮奶', description: '古法熬製黑糖虎紋，搭配台灣鮮乳，入口濃甜回甘。', price: 85, badge: '熱銷' },
+      { id: 9, cat: 'tea', nameEn: 'FOUR SEASON', name: '四季春烏龍', description: '手採四季春鮮葉，自然花香清揚，後韻甘潤悠長。', price: 60, badge: null },
+      { id: 10, cat: 'fresh', nameEn: 'STRAWBERRY TEA', name: '草莓水果茶', description: '當季大湖草莓鮮切入杯，果香四溢，視覺味覺雙重享受。', price: 85, badge: '季節' },
+      { id: 11, cat: 'seasonal', nameEn: 'OSMANTHUS TEA', name: '桂花釀烏龍', description: '精取台灣桂花蜜釀，與高山烏龍交織出雋永花香。', price: 85, badge: '限定' },
+      { id: 12, cat: 'tea', nameEn: 'HONEY BLACK', name: '蜜香紅玉紅茶', description: '台東紅玉18號，天然肉桂荔枝香，職人推薦首選茶款。', price: 70, badge: null },
+    ];
+
+    /* ─── STATE ─── */
+    let cart = [];
+    let activeCategory = 'all';
+
+    /* ─── RENDER MENU ─── */
+    function drinkSVG() {
+      return `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#3d2b0e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="menu-img-placeholder">
+    <path d="M8 2h8l1 6H7L8 2z"/><path d="M7 8l1 12a2 2 0 002 2h4a2 2 0 002-2l1-12"/><line x1="10" y1="13" x2="14" y2="13"/>
+  </svg>`;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = activeCategory === 'all' ? MENU : MENU.filter(m => m.cat === activeCategory);
+      grid.innerHTML = items.map(item => `
+    <div class="menu-card" data-id="${item.id}">
+      <div class="menu-img">
+        ${item.badge ? `<div class="menu-badge">${item.badge}</div>` : ''}
+        ${drinkSVG()}
+      </div>
+      <div class="menu-body">
+        <div class="menu-name-en">${item.nameEn}</div>
+        <div class="menu-name">${item.name}</div>
+        <div class="menu-description">${item.description}</div>
+        <div class="menu-footer">
+          <div class="menu-price"><span>$</span>${item.price}</div>
+          <button class="add-btn" onclick="addToCart(${item.id}, event)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    /* ─── CATEGORY TABS ─── */
+    document.getElementById('categoryTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      renderMenu();
+    });
+
+    /* ─── CART LOGIC ─── */
+    function addToCart(id, e) {
+      e.stopPropagation();
+      const item = MENU.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) { existing.qty++; }
+      else { cart.push({ ...item, qty: 1 }); }
+      renderCart();
+      showToast(`已加入：${item.name}`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx < 0) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() { cart = []; renderCart(); }
+
+    function renderCart() {
+      const list = document.getElementById('cartList');
+      const empty = document.getElementById('emptyCart');
+      const totals = document.getElementById('cartTotals');
+      const bubble = document.getElementById('cartBubble');
+      const countDisplay = document.getElementById('cartCountDisplay');
+
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      bubble.textContent = totalQty;
+      countDisplay.textContent = totalQty;
+
+      if (cart.length === 0) {
+        list.innerHTML = '';
+        list.appendChild(empty);
+        totals.style.display = 'none';
+        return;
+      }
+
+      empty.remove();
+      list.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div class="cart-item-thumb">${drinkSVG()}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-opts">M · 五分糖 · 正常冰</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+        ${c.qty}
+        <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+      </div>
+      <div class="cart-item-price">$${c.price * c.qty}</div>
+    </div>
+  `).join('');
+
+      const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('subtotalVal').textContent = `$${subtotal}`;
+      document.getElementById('totalVal').textContent = `$${subtotal + 30}`;
+      totals.style.display = 'flex';
+    }
+
+    /* ─── OPTION PILLS ─── */
+    document.querySelectorAll('.option-pill').forEach(pill => {
+      pill.addEventListener('click', function () {
+        const group = this.dataset.group;
+        document.querySelectorAll(`.option-pill[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    /* ─── UTILS ─── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function scrollToCart() {
+      document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function checkout() {
+      if (cart.length === 0) { showToast('請先加入飲品到購物車'); return; }
+      showToast('訂單建立中，即將導向付款頁面…');
+    }
+
+    /* ─── INIT ─── */
+    renderMenu();
+  </script>
+</body>
+
+</html>
